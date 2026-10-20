@@ -27,26 +27,34 @@ export default function App() {
   const [birthYear, setBirthYear] = useState(DEFAULT_BIRTH)
   const [year, setYear] = useState(2025)
   const [error, setError] = useState('')
+  const [cityError, setCityError] = useState('')
+  const [retry, setRetry] = useState(0)
+  const [bootRetry, setBootRetry] = useState(0)
 
   useEffect(() => {
+    let alive = true
+    setError('')
     Promise.all([loadCities(), loadManifest(), loadSeries(DEFAULT_CITY)])
       .then(([c, m, j]) => {
+        if (!alive) return
         setData(c)
         setManifest(m)
         setJakarta(j)
       })
-      .catch((e: Error) => setError(e.message))
-  }, [])
+      .catch((e: Error) => { if (alive) setError(e.message) })
+    return () => { alive = false }
+  }, [bootRetry])
 
   useEffect(() => {
     let alive = true
+    setCityError('')
     loadSeries(slug)
       .then((s) => alive && setSeries(s))
-      .catch((e: Error) => setError(e.message))
+      .catch((e: Error) => { if (alive) setCityError(e.message) })
     return () => {
       alive = false
     }
-  }, [slug])
+  }, [slug, retry, bootRetry])
 
   // smooth scroll, off for reduced motion
   useEffect(() => {
@@ -71,7 +79,9 @@ export default function App() {
   if (error) {
     return (
       <main className="grid min-h-svh place-items-center bg-night p-6 text-white">
-        <p>Data gagal dimuat ({error}). Coba muat ulang halamannya.</p>
+        <div role="alert"><p>Data belum bisa dimuat. Periksa koneksi lalu coba lagi.</p>
+          <button className="mt-4 rounded-full border px-5 py-3" onClick={() => setBootRetry((n) => n + 1)}>Coba lagi</button>
+        </div>
       </main>
     )
   }
@@ -98,12 +108,25 @@ export default function App() {
       </a>
       <main>
         <Intro series={jakarta} city={jakartaCity} meta={data.meta} manifest={manifest} reducedMotion={reduced} />
-        <YourCity cities={data.cities} slug={slug} onCity={setSlug} birthYear={birthYear} onBirthYear={setBirthYear} series={series} />
+        <nav aria-label="Jelajahi Gerah" className="explore-nav sticky top-0 z-30 border-b border-line bg-paper px-5 md:px-10">
+          <div className="mx-auto flex max-w-[1100px] gap-1 overflow-x-auto">
+            {[['kota', 'Pilih kota'], ['garis', 'Grafik'], ['hari-panas', 'Hari panas'], ['ranking', 'Bandingkan'], ['dengar', 'Dengar'], ['metode', 'Metode']].map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="flex min-h-12 shrink-0 items-center px-3 text-[14px] font-medium hover:bg-paper-deep">{label}</a>
+            ))}
+          </div>
+        </nav>
+        <YourCity cities={data.cities} slug={slug} onCity={setSlug} birthYear={birthYear} onBirthYear={setBirthYear} series={series?.slug === slug ? series : null} failed={Boolean(cityError)} />
+        {cityError ? (
+          <div role="alert" className="mx-auto max-w-[1100px] px-5 pb-10">
+            <p>Data {city.capital} belum bisa dimuat. Coba lagi atau pilih kota lain.</p>
+            <button className="mt-3 rounded-full border px-5 py-3" onClick={() => setRetry((n) => n + 1)}>Coba lagi untuk {city.capital}</button>
+          </div>
+        ) : series?.slug !== slug ? <p role="status" className="mx-auto max-w-[1100px] px-5 pb-10">Memuat data {city.capital}...</p> : null}
         {series && series.slug === slug && (
           <>
             <Years series={series} city={city} meta={data.meta} selectedYear={year} onYear={setYear} />
             <Ranking cities={data.cities} meta={data.meta} slug={slug} onCity={pickCity} />
-            <Listen series={series} meta={data.meta} />
+            <Listen key={series.slug} series={series} meta={data.meta} />
           </>
         )}
         <Methods meta={data.meta} cities={data.cities} />

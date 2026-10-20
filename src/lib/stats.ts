@@ -96,7 +96,7 @@ export function introChapters(series: Series, city: CitySummary, meta: Meta): Ch
   const hottestIdx = series.tmax_mean.indexOf(Math.max(...series.tmax_mean))
   const t = city.trend_tmax
   const trendText = t.significant
-    ? `Trennya ${signed(t.per_decade, 2)} °C per dekade, dan uji Mann-Kendall bilang ini bukan kebetulan.`
+    ? `Estimasi trennya ${signed(t.per_decade, 2)} °C per dekade, dengan p < 0,05 pada uji Mann-Kendall tanpa koreksi autokorelasi dan pengujian banyak kota.`
     : `Trennya ${signed(t.per_decade, 2)} °C per dekade, tapi secara statistik belum jelas.`
   return [
     {

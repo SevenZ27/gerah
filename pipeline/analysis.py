@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
+from scipy.stats import norm, theilslopes
 
 BASE_START, BASE_END = 1981, 2010
 FILL_VALUE = -999.0
@@ -19,13 +19,19 @@ FILL_VALUE = -999.0
 def clean_fill(values: np.ndarray, fill: float = FILL_VALUE) -> np.ndarray:
     """POWER marks missing data with -999. Turn those (and anything below -900) into NaN."""
     out = np.asarray(values, dtype=float).copy()
-    out[(out == fill) | (out < -900)] = np.nan
+    out[(out == fill) | (out < -900) | ~np.isfinite(out)] = np.nan
     return out
 
 
 def year_completeness(dates: pd.DatetimeIndex, values: np.ndarray, first: int, last: int) -> pd.DataFrame:
     """Valid day count per year. A year that is absent from the index still shows up with 0 days."""
-    s = pd.Series(values, index=dates)
+    if dates.has_duplicates or dates.hasnans:
+        raise ValueError("dates must be unique and non-missing")
+    if not dates.equals(dates.normalize()):
+        raise ValueError("expected daily dates at midnight")
+    if len(dates) != len(values):
+        raise ValueError("dates and values must have equal length")
+    s = pd.Series(np.where(np.isfinite(values), values, np.nan), index=dates)
     rows = []
     for y in range(first, last + 1):
         expected = 366 if _is_leap(y) else 365
@@ -45,6 +51,8 @@ def sen_slope(y: np.ndarray, x: np.ndarray | None = None) -> float:
     """Theil-Sen estimator: median of all pairwise slopes."""
     y = np.asarray(y, dtype=float)
     x = np.arange(len(y), dtype=float) if x is None else np.asarray(x, dtype=float)
+    if y.ndim != 1 or x.ndim != 1 or len(y) < 2 or len(x) != len(y) or not np.isfinite(y).all() or not np.isfinite(x).all() or np.any(np.diff(x) <= 0):
+        raise ValueError("need finite paired values and strictly increasing times")
     i, j = np.triu_indices(len(y), k=1)
     return float(np.median((y[j] - y[i]) / (x[j] - x[i])))
 
@@ -52,19 +60,21 @@ def sen_slope(y: np.ndarray, x: np.ndarray | None = None) -> float:
 def mann_kendall(y: np.ndarray, alpha: float = 0.05) -> dict:
     """Two-sided Mann-Kendall test with tie correction (normal approximation).
 
-    Also returns the Sen's slope confidence interval from Gilbert (1987),
-    which reuses Var(S) from the same test.
+    Also returns the discrete-rank Sen confidence interval from SciPy.
+    This interval assumes independent residuals.
     """
     y = np.asarray(y, dtype=float)
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between zero and one")
     n = len(y)
-    if n < 3:
-        raise ValueError("need at least 3 values")
+    if y.ndim != 1 or n < 3 or not np.isfinite(y).all():
+        raise ValueError("need at least 3 finite values in one dimension")
     i, j = np.triu_indices(n, k=1)
     s = int(np.sign(y[j] - y[i]).sum())
 
     _, counts = np.unique(y, return_counts=True)
     ties = counts[counts > 1]
-    var_s = (n * (n - 1) * (2 * n + 1) - np.sum(ties * (ties - 1) * (2 * ties + 1))) / 18.0
+    var_s = (n * (n - 1) * (2 * n + 5) - np.sum(ties * (ties - 1) * (2 * ties + 5))) / 18.0
 
     if s > 0:
         z = (s - 1) / math.sqrt(var_s)
@@ -72,16 +82,14 @@ def mann_kendall(y: np.ndarray, alpha: float = 0.05) -> dict:
         z = (s + 1) / math.sqrt(var_s)
     else:
         z = 0.0
-    p = float(2 * (1 - norm.cdf(abs(z))))
+    p = float(2 * norm.sf(abs(z)))
     tau = s / (n * (n - 1) / 2)
 
     slopes = np.sort((y[j] - y[i]) / (j - i).astype(float))
-    n_pairs = len(slopes)
-    c = norm.ppf(1 - alpha / 2) * math.sqrt(var_s)
-    lo_rank = (n_pairs - c) / 2  # 1-based ranks
-    hi_rank = (n_pairs + c) / 2 + 1
-    ci_low = float(np.interp(lo_rank - 1, np.arange(n_pairs), slopes))
-    ci_high = float(np.interp(hi_rank - 1, np.arange(n_pairs), slopes))
+    # Discrete rank endpoints from the established SciPy implementation.
+    # Conditional on independent residuals; not an autocorrelation-adjusted CI.
+    ci = theilslopes(y, alpha=1 - alpha)
+    ci_low, ci_high = float(ci.low_slope), float(ci.high_slope)
 
     return {
         "n": n,
@@ -100,10 +108,12 @@ def mann_kendall(y: np.ndarray, alpha: float = 0.05) -> dict:
 def pettitt(y: np.ndarray) -> dict:
     """Pettitt change-point test. Returns the index of the last value before the break.
 
-    Used here as a data quality check: a big jump in a reanalysis series often comes
-    from changes in what the model assimilates, not from the weather itself.
+    Exploratory diagnostic only: a trend can also trigger this test. It cannot
+    attribute a change to climate or to the data assimilation process.
     """
     y = np.asarray(y, dtype=float)
+    if y.ndim != 1 or len(y) < 3 or not np.isfinite(y).all():
+        raise ValueError("need at least 3 finite values in one dimension")
     n = len(y)
     sign = np.sign(y[None, :] - y[:, None])  # sign[i, j] = sign(y_j - y_i)
     u = np.array([sign[: t + 1, t + 1:].sum() for t in range(n - 1)])
@@ -166,6 +176,14 @@ def _thresholds(stack: np.ndarray, q: float) -> np.ndarray:
     return out
 
 
+def _bootstrap_windows(base_matrix: np.ndarray, held_out: int, donor: int) -> np.ndarray:
+    if held_out == donor:
+        raise ValueError("held-out year cannot be its own donor")
+    resampled = base_matrix.copy()
+    resampled[held_out] = resampled[donor]
+    return _window_stack(resampled, np.arange(len(resampled)))
+
+
 def hot_days_per_year(
     dates: pd.DatetimeIndex,
     tmax: np.ndarray,
@@ -183,6 +201,11 @@ def hot_days_per_year(
     years look artificially cooler than years outside it.
     """
     years = list(range(first, last + 1))
+    if not (first <= base[0] < base[1] <= last) or not 0 < q < 100:
+        raise ValueError("invalid baseline or percentile")
+    expected = pd.date_range(f"{first}-01-01", f"{last}-12-31")
+    if not dates.equals(expected) or len(tmax) != len(dates) or not np.isfinite(tmax).all():
+        raise ValueError("hot-day input must be complete, ordered, finite daily data")
     mat = _noleap_matrix(dates, tmax, years)
     base_rows = np.array([years.index(y) for y in range(base[0], base[1] + 1)])
 
@@ -207,8 +230,9 @@ def hot_days_per_year(
         for other in range(len(base_rows)):
             if other == k:
                 continue
-            sub = stack.copy()
-            sub[k] = stack[other]  # base period with year y replaced by another base year
+            # Replace raw year FIRST, then rebuild windows. Replacing a prebuilt
+            # window row leaves held-out values in neighbouring New Year windows.
+            sub = _bootstrap_windows(mat[base_rows], k, other)
             thr = _thresholds(sub, q)
             counts.append(np.sum(v > thr[d]))
         out[y] = float(np.mean(counts))

@@ -22,9 +22,9 @@ export function Methods({ meta, cities }: Props) {
         <p className="mt-2">
           Suhu harian {p0}-{p1} diambil dari NASA POWER (Daily API {meta.api_version}), parameter T2M_MAX (suhu maksimum harian 2 meter di atas
           tanah) dan T2M (suhu rata-rata harian). Di balik POWER ada reanalisis MERRA-2. Satu titik per ibu kota provinsi, diambil
-          {' '}{meta.accessed}. Nilai kosong di POWER ditandai -999, pipeline mengecek dan membuangnya, dan hasilnya tidak ada satu hari pun yang
-          kosong untuk 38 kota. POWER tidak punya parameter heat index atau suhu terasa, jadi yang dipakai suhu udara biasa. Menghitung heat index
-          sendiri dari kelembapan rata-rata harian juga tidak valid, karena kelembapan saat suhu puncak beda jauh dari rata-rata hariannya.
+          {' '}{meta.accessed}. Snapshot baru memakai Local Solar Time (LST). Pipeline memverifikasi hash, unit, koordinat, dan seluruh tanggal:
+          16.436 hari per lokasi tanpa nilai kosong pada kedua variabel. Nilai fill atau non-finite membuat build gagal.
+          Yang ditampilkan adalah suhu udara, bukan heat index atau suhu terasa.
         </p>
         <p className="mt-3">
           Daftar 38 ibu kota provinsi diambil dari halaman KPU Kabupaten Lanny Jaya, lalu dicek silang dengan undang-undang di JDIH BPK untuk
@@ -36,8 +36,8 @@ export function Methods({ meta, cities }: Props) {
         <h3 className="mt-10 text-[20px] font-semibold">Kenapa acuannya {b0}-{b1}, bukan 1961-1990</h3>
         <p className="mt-2">
           Data POWER harian baru tersedia mulai 1981, jadi 1961-1990 memang tidak bisa dihitung. {b0}-{b1} adalah periode normal iklim 30 tahun
-          versi WMO yang lengkap ada di data ini. Konsekuensinya, acuan ini sudah sedikit lebih hangat dari 1961-1990, jadi angka anomali dan
-          hari panas di sini cenderung lebih kecil dibanding kalau acuannya lebih tua. Artinya perbandingannya konservatif, bukan dilebih-lebihkan.
+          yang lengkap ada di data ini. Baseline memengaruhi angka anomali dan ambang hari panas.
+          Perbedaan terhadap baseline 1961-1990 belum dihitung untuk kota-kota dalam proyek ini.
         </p>
 
         <h3 className="mt-10 text-[20px] font-semibold">Cara hitungnya</h3>
@@ -51,12 +51,14 @@ export function Methods({ meta, cities }: Props) {
           <li>
             <strong className="font-semibold">Hari panas</strong> mengikuti konsep indeks TX90p dari ETCCDI: hari yang suhu maksimumnya di atas
             persentil 90 untuk tanggal kalender itu di {b0}-{b1}, dengan jendela 5 hari di sekitar tanggalnya. Untuk tahun di dalam periode acuan
-            dipakai bootstrap (Zhang dkk. 2005) supaya tahun-tahun itu tidak kelihatan lebih adem dari seharusnya. Tanggal 29 Februari memakai
-            ambang 28 Februari.
+            dipakai bootstrap dengan mengganti tahun sebelum menghitung ulang ambang. Tanggal 29 Februari memakai
+            ambang 28 Februari; jendela pada ujung baseline hanya memakai hari yang tersedia. Persentil memakai metode tipe 8.
+            Angka berupa jumlah hari ekuivalen, boleh pecahan di baseline, bukan persentase TX90p standar.
           </li>
           <li>
             <strong className="font-semibold">Tren</strong> pakai Sen's slope (median dari semua kemiringan antar pasangan tahun), dengan rentang
-            keyakinan 95% cara Gilbert, dan uji Mann-Kendall dua sisi dengan koreksi nilai kembar. Sen's slope lebih tahan sama tahun ekstrem
+            keyakinan 95% memakai endpoint diskret SciPy, dan uji Mann-Kendall dua sisi dengan koreksi nilai kembar. Interval ini mengasumsikan
+            independensi residual. Sen's slope lebih tahan sama tahun ekstrem
             dibanding regresi linear biasa, dan tidak butuh asumsi data normal. Kota dengan p ≥ 0,05 ditulis "belum jelas secara statistik".
           </li>
           <li>
@@ -64,7 +66,7 @@ export function Methods({ meta, cities }: Props) {
             sampai 4 tahun sesudah) dengan 10 tahun terakhir ({meta.recent_window[0]}-{meta.recent_window[1]}). Kalau jendela tahun lahir kepotong
             awal data {p0}, yang dipakai sisanya, minimal 5 tahun.
           </li>
-          <li>Semua fungsi statistik ditulis sendiri pakai numpy dan scipy, lalu dites pakai data sintetis yang jawabannya sudah pasti.</li>
+          <li>Pipeline memakai NumPy, SciPy, dan pyMannKendall. Perhitungan diperiksa dengan data sintetis, implementasi pembanding, dan simulasi untuk melihat batas metodenya.</li>
         </ul>
 
         <h3 className="mt-10 text-[20px] font-semibold">Batasan</h3>
@@ -88,27 +90,44 @@ export function Methods({ meta, cities }: Props) {
             {flagged.length > 0 && (
               <>
                 {' '}
-                Contoh nyatanya:{' '}
+                Diagnostik pada kedua arah perubahan:{' '}
                 {flagged.map((c, i) => (
                   <span key={c.slug}>
                     {i > 0 && ', '}
-                    {c.capital} turun tajam sekitar {c.change_point.first_year_after} ({signed(c.change_point.shift, 1)} °C, uji Pettitt p ={' '}
+                    {c.capital} berubah sekitar {c.change_point.first_year_after} ({signed(c.change_point.shift, 1)} °C, uji Pettitt p ={' '}
                     {num(c.change_point.p, 5)})
                   </span>
                 ))}
-                . Pola kayak gini bertolak belakang dengan kota lain di sekitarnya, jadi tren kota itu sebaiknya tidak dipercaya sebagai perubahan
-                iklim beneran.
+                . Tren bertahap juga bisa memicu uji ini. Hasilnya perlu diperiksa dengan sumber independen. Uji Pettitt mendeteksi perubahan pola,
+                tetapi tidak menentukan apakah penyebabnya perubahan iklim atau perubahan pada data reanalisis.
               </>
             )}
           </li>
           <li>
-            Autokorelasi antar tahun tidak dikoreksi di uji Mann-Kendall, dan ada 38 uji sekaligus, jadi beberapa hasil signifikan bisa
-            kebetulan.
+            P-value pada ranking adalah uji awal tanpa koreksi autokorelasi atau multiple testing. Pemeriksaan sensitivitas tersedia di bawah;
+            hasil signifikan tetap bergantung pada asumsi statistik, bukan kepastian perubahan iklim.
           </li>
           <li>Tidak ada prediksi masa depan, dan halaman ini tidak menjelaskan kenapa satu kota lebih cepat panas dari kota lain.</li>
           <li>Gelas es teh di pembuka cuma ilustrasi, bukan data. Datanya ada di garis warna dan angka.</li>
         </ul>
 
+        {meta.validation_summary && <div className="mt-10">
+          <h3 className="text-[20px] font-semibold">Validasi dan sensitivitas</h3>
+          <p className="mt-2">
+            Pada 38 uji tren Tmax, jumlah tren memanas yang melewati ambang 0,05 menjadi{' '}
+            {meta.validation_summary.tmax.raw_bh_q.positive} dengan koreksi BH dan{' '}
+            {meta.validation_summary.tmax.raw_by_q.positive} dengan BY. Dengan penyesuaian autokorelasi Hamed–Rao (lag 1–3) lalu BY,
+            jumlahnya {meta.validation_summary.tmax.hr_lag3_by_q.positive};{' '}
+            {meta.validation_summary.tmax.hr_lag3_by_q.unavailable} lokasi tidak memiliki hasil koreksi yang valid dan tidak dihitung sebagai signifikan.
+            Ini analisis sensitivitas, bukan jaminan bahwa semua asumsi terpenuhi.
+            Simulasi menunjukkan koreksi autokorelasi belum selalu mencapai tingkat kesalahan nominal pada series yang berkorelasi kuat.
+          </p>
+          <p className="mt-3">
+            <a className="underline" href={`${import.meta.env.BASE_URL}data/validation.json`}>Hasil validasi per kota (JSON)</a>
+            {' · '}<a className="underline" href={`${import.meta.env.BASE_URL}data/provenance.json`}>Asal-usul snapshot dan hash</a>
+            {' · '}<a className="underline" href={`${import.meta.env.BASE_URL}data/build-manifest.json`}>Manifest build</a>
+          </p>
+        </div>}
         <h3 className="mt-10 text-[20px] font-semibold">Sumber dan kredit</h3>
         <ul className="mt-2 space-y-2 text-[15px]">
           <li>

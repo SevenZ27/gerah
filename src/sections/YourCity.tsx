@@ -11,9 +11,10 @@ interface Props {
   birthYear: number
   onBirthYear: (y: number) => void
   series: Series | null
+  failed?: boolean
 }
 
-export function YourCity({ cities, slug, onCity, birthYear, onBirthYear, series }: Props) {
+export function YourCity({ cities, slug, onCity, birthYear, onBirthYear, series, failed }: Props) {
   const cityId = useId()
   const yearId = useId()
   const [geoMsg, setGeoMsg] = useState('')
@@ -138,14 +139,14 @@ export function YourCity({ cities, slug, onCity, birthYear, onBirthYear, series 
               </p>
               {city.suspicious_step && (
                 <p className="mt-4 rounded-xl bg-paper-deep p-4 text-[14px] leading-relaxed" data-testid="step-warning">
-                  <strong className="font-semibold">Hati-hati baca angka {city.capital}.</strong> Datanya punya lompatan tajam sekitar{' '}
-                  {city.change_point.first_year_after} (rata-rata sesudahnya {signed(city.change_point.shift, 1)} °C). Lompatan sebesar itu lebih
-                  mungkin datang dari perubahan data yang masuk ke model reanalisis daripada cuaca beneran. Detailnya di bagian metode.
+                  <strong className="font-semibold">Periksa pola {city.capital}.</strong> Uji Pettitt menandai perubahan sekitar{' '}
+                  {city.change_point.first_year_after} (rata-rata sesudahnya {signed(city.change_point.shift, 1)} °C).
+                  Tren bertahap juga bisa memicu hasil ini. Penyebabnya belum dipastikan; ini bukan bukti data salah. Detailnya di bagian metode.
                 </p>
               )}
             </>
           ) : (
-            <p className="text-muted">Memuat data kota...</p>
+            <p className="text-muted">{failed ? 'Angka kota belum tersedia. Gunakan tombol coba lagi di bawah.' : 'Memuat data kota...'}</p>
           )}
         </div>
       </div>

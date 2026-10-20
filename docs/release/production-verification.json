@@ -1,0 +1,27 @@
+{
+  "origin": "https://feeding-avxo.vercel.app",
+  "checkedAt": "2026-10-20T17:16:47.579Z",
+  "deploymentId": "dpl_ye9vFQ9Ws83xBCqDLUYsKNib2DSk",
+  "manifestMatches": true,
+  "matchingDataExports": 41,
+  "checks": [
+    {
+      "device": "desktop",
+      "city": "bandung",
+      "selectedYear": 2000,
+      "navigation": true,
+      "audioPauseStop": true,
+      "pageErrors": [],
+      "noHorizontalOverflow": true
+    },
+    {
+      "device": "mobile-emulation",
+      "city": "bandung",
+      "selectedYear": 2000,
+      "navigation": true,
+      "audioPauseStop": true,
+      "pageErrors": [],
+      "noHorizontalOverflow": true
+    }
+  ]
+}

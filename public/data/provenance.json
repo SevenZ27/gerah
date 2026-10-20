@@ -1,0 +1,1943 @@
+{
+ "snapshot_kind": "fresh retrieval, historical raw unavailable",
+ "cities": [
+  {
+   "slug": "banda-aceh",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "95.3333",
+    "latitude": "5.5417",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:17.520918+00:00",
+   "sha256": "bc90ef67536b096594c635eeb6e1a0344daca9404cf6d0944fdc5a25796bc1f8",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.333,
+     5.542,
+     180.39
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "medan",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "98.6667",
+    "latitude": "3.5833",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:20.785347+00:00",
+   "sha256": "fdc2d54c94e75452f5b0895f1694fa591dea097222e2e8ef2c7712461a48d57f",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.667,
+     3.583,
+     173.9
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "padang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "100.3543",
+    "latitude": "-0.9492",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:23.108170+00:00",
+   "sha256": "f51f2450adcf62a9f7583118339c36f14f2e7373ba8360feab15db7a14014162",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.354,
+     -0.949,
+     548.58
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "pekanbaru",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "101.4417",
+    "latitude": "0.5167",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:26.565704+00:00",
+   "sha256": "517a587d89f858c0b47cf18240103b3cf7b654804324e6f0a72ddaee117aa5ec",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.442,
+     0.517,
+     53.73
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "tanjungpinang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "104.4583",
+    "latitude": "0.9167",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:29.716552+00:00",
+   "sha256": "79aefd8be7f39d6f20cdce2b258d15d42ef576aa2b85387fcc5cf095a19de4f3",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.458,
+     0.917,
+     4.63
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "jambi",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "103.6167",
+    "latitude": "-1.6000",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:33.256763+00:00",
+   "sha256": "8b8b47b9fbe6c6f5d5c46b65ea315287f4174a6ced04a1eeeb3c4658ecffad70",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.617,
+     -1.6,
+     22.28
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "palembang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "104.7458",
+    "latitude": "-2.9167",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:36.441749+00:00",
+   "sha256": "b6f910aecc723523d935e102975298d96e2ca70b2713b916470ef363119bc3b0",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.746,
+     -2.917,
+     8.33
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "pangkalpinang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "106.1138",
+    "latitude": "-2.1291",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:39.636567+00:00",
+   "sha256": "1b84051eeebf9e456867b614bf25cfd70c72182d7698a09bca75a29f1ece130e",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.114,
+     -2.129,
+     9.02
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "bengkulu",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "102.2655",
+    "latitude": "-3.8004",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:42.775374+00:00",
+   "sha256": "72de685fcf219a749f8678ed434d1aa0e155fdf31be91ecb8c6856edb2842fce",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.266,
+     -3.8,
+     209.32
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "bandar-lampung",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "105.2611",
+    "latitude": "-5.4292",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:45.550719+00:00",
+   "sha256": "7fea40dba4e9d53a31f1ee561b470ad669a642c1181456a2c3c9344d872a15ba",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.261,
+     -5.429,
+     148.41
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "jakarta",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "106.8451",
+    "latitude": "-6.2146",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:48.665927+00:00",
+   "sha256": "b1a70d83877a9aa551d581a91e80fb77a838fc3ebd48b54883cf9c6504502ca7",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.845,
+     -6.215,
+     12.32
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "bandung",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "107.6069",
+    "latitude": "-6.9222",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:51.771584+00:00",
+   "sha256": "0bb1896ea59596050b30bdb1db0a083ea0eee3943550ce8c66788be6a382e82c",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.607,
+     -6.922,
+     921.68
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "serang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "106.1542",
+    "latitude": "-6.1153",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:54.633614+00:00",
+   "sha256": "de670f797edba1a8522003fd5c48a2e800fef8302c4b2c3377a1aec92b775f8b",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.154,
+     -6.115,
+     38.76
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "semarang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "110.4208",
+    "latitude": "-6.9931",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:35:56.903172+00:00",
+   "sha256": "7f083c1a0838db990512fe6e15a10bfa766de85da1dc2b1f422edb6f4cdc2a63",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.421,
+     -6.993,
+     137.6
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "yogyakarta",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "110.3647",
+    "latitude": "-7.8014",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:00.250733+00:00",
+   "sha256": "e479f4aed141ba8c76104b2367b62e68e2089cb2ee173cc693dcf2a73c13dfce",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.365,
+     -7.801,
+     159.13
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "surabaya",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "112.7508",
+    "latitude": "-7.2492",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:03.067054+00:00",
+   "sha256": "5e6c0e3877223b94399241e3e6da73fd8b07db2f6beb95ce34eeb47997a20e06",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.751,
+     -7.249,
+     18.05
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "denpasar",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "115.2167",
+    "latitude": "-8.6500",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:06.273171+00:00",
+   "sha256": "7cd2704e6ffcf567d48a231037afc81501271b01d293083954d2d6564066a499",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.217,
+     -8.65,
+     313.73
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "mataram",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "116.1167",
+    "latitude": "-8.5833",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:09.414289+00:00",
+   "sha256": "2892c6b7f488510e165773f7887a569d8d3bab323dd45b8e01a793374f1936ca",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.117,
+     -8.583,
+     174.76
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "kupang",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "123.6069",
+    "latitude": "-10.1708",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:12.720635+00:00",
+   "sha256": "fd32668abab8c0cf80bf00ac59713ada0b6a07b52aa9d1ef265d7a4df34bfeab",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     123.607,
+     -10.171,
+     188.78
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "pontianak",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "109.3250",
+    "latitude": "-0.0319",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:15.911115+00:00",
+   "sha256": "72a96e59079e1f237ab3ae2149d8c1d6bd20082e9b46ef4772580cb047638e9a",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.325,
+     -0.032,
+     23.15
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "palangka-raya",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "113.9167",
+    "latitude": "-2.2083",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:19.076604+00:00",
+   "sha256": "c2d04233d2b4633451d4af3f0e55b70b483fc50c0dd865989fe5ea9741e51fe5",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.917,
+     -2.208,
+     33.04
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "banjarbaru",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "114.8365",
+    "latitude": "-3.4406",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:22.219816+00:00",
+   "sha256": "b3377b52e199b72c7236931eb6f22d27fc47fd51ce6182c513f94aee5d66f40f",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.837,
+     -3.441,
+     87.52
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "samarinda",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "117.1458",
+    "latitude": "-0.4917",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:25.014809+00:00",
+   "sha256": "deec603525164ab528b43f9fee5dc49c5dbad8bec68d8827da2d3c7a794314b4",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.146,
+     -0.492,
+     52.04
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "tanjung-selor",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "117.3653",
+    "latitude": "2.8375",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:28.029446+00:00",
+   "sha256": "4680bbe2a4d58416b31c256f8633d767910d6d5c633ff5901a435d6f24fd5470",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.365,
+     2.837,
+     32.7
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "manado",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "124.8489",
+    "latitude": "1.4822",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:31.304371+00:00",
+   "sha256": "35e40707fe620c5ed4b594c4eda2835e3e1b2520513d8cfbaf73d2af62eff59c",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     124.849,
+     1.482,
+     158.0
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "gorontalo",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "123.0625",
+    "latitude": "0.5375",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:33.632074+00:00",
+   "sha256": "72ec7d4519047a3a595a04a928e3b8d3022559bb4e42f185ef09f5afed8d6e6f",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     123.062,
+     0.537,
+     287.12
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "palu",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "119.8708",
+    "latitude": "-0.9083",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:36.904513+00:00",
+   "sha256": "610c49d5e4fa1dfeacc086d847d66e5381fa50d3d3e17006136e5fbbe4f3ca52",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.871,
+     -0.908,
+     618.4
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "mamuju",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "118.8861",
+    "latitude": "-2.6806",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:39.996101+00:00",
+   "sha256": "ad6c55c4c27483696a21da5a40eb97ef1380e34f33d5ebea4a2f4b6edf9c3f02",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.886,
+     -2.681,
+     29.39
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "makassar",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "119.4319",
+    "latitude": "-5.1486",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:43.323266+00:00",
+   "sha256": "0dcc6fb7113ba6c58d63a4875948549e7c7ed752465802a1a6e5a521a68833e3",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.432,
+     -5.149,
+     100.99
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "kendari",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "122.5151",
+    "latitude": "-3.9778",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:45.573092+00:00",
+   "sha256": "d0d250264631be285e37d7b3fc50751edfc7cb9579df6da88f4dcff5f4ba7f4f",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.515,
+     -3.978,
+     72.24
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "ambon",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "128.1833",
+    "latitude": "-3.6958",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:48.487804+00:00",
+   "sha256": "db8b6f5b4793ef15d18ce8561800593ddece281eb2dc2d67ff7c4fd7ec128bcd",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     128.183,
+     -3.696,
+     75.29
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "sofifi",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "127.5588",
+    "latitude": "0.7373",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:51.639585+00:00",
+   "sha256": "89de5604face61f4af246c5dd7714e935a7bd04a08eaf12f91a4a52990dd8f95",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.559,
+     0.737,
+     110.37
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "jayapura",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "140.7181",
+    "latitude": "-2.5337",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:54.945603+00:00",
+   "sha256": "e5a22b4597cea9e46535f1a190287090e668dcc35f581ca683080f293bd94ca0",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.718,
+     -2.534,
+     151.62
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "manokwari",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "134.0640",
+    "latitude": "-0.8629",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:36:57.329808+00:00",
+   "sha256": "f95887288d40ce1af66ad245fd7d2b628a776d2a0cc25d473df0f25e5a09b0e7",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     134.064,
+     -0.863,
+     65.95
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "merauke",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "140.4061",
+    "latitude": "-8.4996",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:37:00.328194+00:00",
+   "sha256": "b623502f40904be5986638e543575fd75b75ca5bf6c883537ecdca8915cb69dc",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.406,
+     -8.5,
+     12.35
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "nabire",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "135.5007",
+    "latitude": "-3.3599",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:37:03.487792+00:00",
+   "sha256": "69c1e7bb2e98a9dcecae0049e2330df9bd2ba39c326d684ee966c15dc19b2bcb",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.501,
+     -3.36,
+     474.94
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "wamena",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "138.9481",
+    "latitude": "-4.0958",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:37:06.633164+00:00",
+   "sha256": "8f935cf7fca0df2afbd6e4e8de1da2c9931c75ed58ce253290d85ce04cdb0ebe",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.948,
+     -4.096,
+     2610.54
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  },
+  {
+   "slug": "sorong",
+   "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "query": {
+    "parameters": "T2M_MAX,T2M",
+    "community": "RE",
+    "longitude": "131.2611",
+    "latitude": "-0.8796",
+    "start": "19810101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+   },
+   "retrieved_at_utc": "2026-10-20T16:37:09.799425+00:00",
+   "sha256": "ad88d33c63200e6252f0ee1a3a773752440d3bb44cbbb02e3f66e494b5f9dd8f",
+   "representation": "canonical JSON response, not original HTTP bytes",
+   "status": "fresh retrieval; historical raw snapshot not recovered",
+   "response_header": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+     "version": "v2.10.0",
+     "name": "POWER Daily API"
+    },
+    "sources": [
+     "MERRA2",
+     "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "19810101",
+    "end": "20251231"
+   },
+   "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+     131.261,
+     -0.88,
+     33.21
+    ]
+   },
+   "response_parameters": {
+    "T2M_MAX": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M": {
+     "units": "C",
+     "longname": "Temperature at 2 Meters"
+    }
+   }
+  }
+ ]
+}

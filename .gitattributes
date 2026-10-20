@@ -1,0 +1,7 @@
+# Normalize ordinary source; preserve bytes of SHA-256 manifest inputs.
+* text=auto eol=lf whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+pipeline/*.py -text
+pipeline/cities.csv -text
+pipeline/requirements.lock.txt -text
+docs/STATISTICAL-PLAN.md -text
+public/data/** -text

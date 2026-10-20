@@ -44,6 +44,14 @@ export interface Meta {
   n_significant_warming: number
   suspicious_step: string[]
   shared_grid_cells: string[][]
+  validation_summary?: {
+    tmax: {
+      raw_bh_q: { positive: number }
+      raw_by_q: { positive: number }
+      hr_lag3_by_q: { positive: number; unavailable: number }
+      positive_supported_across_by_sensitivities: number
+    }
+  }
 }
 
 export interface CitiesFile {

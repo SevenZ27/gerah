@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.pytest_cache/
+__pycache__/
+pipeline/.cache/
+test-results/
+playwright-report/
+.pipeline-python/
+.analysis-python/
+.vercel/

@@ -12,6 +12,14 @@ function watch(page: Page) {
     if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`)
   })
   page.on('request', (r) => {
+    // Optional local-environment annotation, never a general external-request allowlist.
+    const url = new URL(r.url())
+    if (process.env.PW_ALLOW_ANTIVIRUS_INJECTION === '1' &&
+        url.hostname === 'gc.kis.v2.scr.kaspersky-labs.com' &&
+        /^\/[A-F0-9-]+\/main\.js$/.test(url.pathname)) {
+      test.info().annotations.push({ type: 'environment', description: 'Kaspersky-injected request excluded from app network assertion' })
+      return
+    }
     if (!r.url().startsWith('http://localhost:4172') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) {
       problems.push(`external request ${r.url()}`)
     }

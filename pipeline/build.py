@@ -8,6 +8,10 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import hashlib
+import tempfile
+import importlib.metadata
+import platform
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +28,8 @@ from analysis import (
     window_mean,
     year_completeness,
 )
+from raw_contract import load_verified
+from statistical_validation import evaluate_trend, apply_families
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -42,18 +48,11 @@ def r(x: float, nd: int = 2) -> float:
 
 
 def load_city(slug: str) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray, dict]:
-    raw = json.loads((CACHE / f"{slug}.json").read_text(encoding="utf-8"))
-    fill = raw["header"]["fill_value"]
-    p = raw["properties"]["parameter"]
-    keys = sorted(p["T2M_MAX"].keys())
-    dates = pd.to_datetime(keys, format="%Y%m%d")
-    tmax = clean_fill(np.array([p["T2M_MAX"][k] for k in keys]), fill)
-    tmean = clean_fill(np.array([p["T2M"][k] for k in keys]), fill)
-    return pd.DatetimeIndex(dates), tmax, tmean, raw
+    return load_verified(CACHE, slug)
 
 
 def process_city(row: pd.Series) -> tuple[dict, dict, dict]:
-    dates, tmax, tmean, raw = load_city(row["slug"])
+    dates, tmax, tmean, raw = load_verified(CACHE, row["slug"], row)
     fill_count = int(np.isnan(tmax).sum() + np.isnan(tmean).sum())
 
     comp_max = year_completeness(dates, tmax, FIRST, LAST)
@@ -81,7 +80,7 @@ def process_city(row: pd.Series) -> tuple[dict, dict, dict]:
             "per_decade": r(mk["slope"] * 10, nd),
             "ci_low": r(mk["ci_low"] * 10, nd),
             "ci_high": r(mk["ci_high"] * 10, nd),
-            "p": float(f"{mk['p']:.3g}"),
+            "p": float(mk["p"]),
             "tau": r(mk["tau"], 3),
             "significant": mk["significant"],
         }
@@ -101,8 +100,6 @@ def process_city(row: pd.Series) -> tuple[dict, dict, dict]:
     }
 
     cp = pettitt(ann["tmax_mean"].to_numpy())
-    # a significant cooling trend goes against almost every other city, so it gets checked for a step
-    suspicious = mk_max["significant"] and mk_max["slope"] < 0
     hottest_idx = int(np.argmax(ann["tmax_mean"].to_numpy()))
     summary = {
         "slug": row["slug"],
@@ -121,11 +118,16 @@ def process_city(row: pd.Series) -> tuple[dict, dict, dict]:
         "hottest_year": int(years[hottest_idx]),
         "max_abs_anomaly": r(float(np.max(np.abs(anomaly)))),
         "change_point": {"first_year_after": int(years[cp["index"] + 1]), "p": float(f"{cp['p']:.3g}"), "shift": r(cp["shift"])},
-        "suspicious_step": bool(suspicious and cp["p"] < 0.05),
+        "suspicious_step": bool(cp["p"] < 0.05),
+        "validation": {
+            "tmax": evaluate_trend(ann["tmax_mean"].to_numpy()),
+            "tmean": evaluate_trend(ann["tmean_mean"].to_numpy()),
+            "hot_days": evaluate_trend(hot),
+        },
     }
     check = {"slug": row["slug"], "days": len(dates), "nan_after_clean": fill_count, "worst_missing_year": worst,
              "api_version": raw["header"]["api"]["version"], "sources": raw["header"]["sources"],
-             "tmax_fingerprint": float(np.round(np.nansum(tmax), 2))}
+             "tmax_fingerprint": hashlib.sha256(np.asarray(tmax, dtype="<f8").tobytes()).hexdigest()}
     return summary, series, check
 
 
@@ -136,10 +138,10 @@ def main() -> None:
     assert cities[["lat", "lon", "capital_source", "coord_source"]].notna().all().all()
 
     (OUT / "series").mkdir(parents=True, exist_ok=True)
-    summaries, checks = [], []
+    summaries, checks, series_files = [], [], {}
     for _, row in cities.iterrows():
         s, series, c = process_city(row)
-        (OUT / "series" / f"{row['slug']}.json").write_text(json.dumps(series, separators=(",", ":")), encoding="utf-8")
+        series_files[row["slug"]] = series
         summaries.append(s)
         checks.append(c)
         print(f"{row['slug']:<15} Tmax {s['trend_tmax']['per_decade']:+.3f} C/dekade  p={s['trend_tmax']['p']:<8} "
@@ -149,14 +151,18 @@ def main() -> None:
     shared = fp[fp.duplicated(keep=False)]
     shared_groups = [sorted(g.index.tolist()) for _, g in shared.groupby(shared)]
 
-    all_anom = np.concatenate([np.abs(json.loads((OUT / "series" / f"{s['slug']}.json").read_text())["anomaly_tmax"]) for s in summaries])
+    all_anom = np.concatenate([np.abs(series_files[s["slug"]]["anomaly_tmax"]) for s in summaries])
     # 99th percentile instead of the max, so one odd city does not wash out the colours for the rest
     lock = math.ceil(float(np.percentile(all_anom, 99)) * 4) / 4
     ranked = sorted(summaries, key=lambda s: s["trend_tmax"]["per_decade"], reverse=True)
     for i, s in enumerate(ranked, 1):
         s["rank"] = i
 
-    accessed = dt.datetime.fromtimestamp((CACHE / "jakarta.json").stat().st_mtime).date().isoformat()
+    provenance = [json.loads((CACHE / f"{s['slug']}.provenance.json").read_text()) for s in summaries]
+    accessed = max(p["retrieved_at_utc"][:10] for p in provenance)
+    validation_summary = apply_families(summaries)
+    validation = {"plan": "docs/STATISTICAL-PLAN.md", "families": validation_summary,
+                  "cities": {s["slug"]: s.pop("validation") for s in summaries}}
     meta = {
         "source": "NASA Langley Research Center POWER Project, Daily API",
         "api_version": checks[0]["api_version"],
@@ -173,8 +179,36 @@ def main() -> None:
         "n_significant_warming": sum(s["trend_tmax"]["significant"] and s["trend_tmax"]["per_decade"] > 0 for s in summaries),
         "suspicious_step": [s["slug"] for s in summaries if s["suspicious_step"]],
         "shared_grid_cells": shared_groups,
+        "shared_series_note": "Identical Tmax arrays by SHA-256; not proof of grid-cell identity",
+        "time_standard": "LST",
+        "snapshot_kind": "fresh retrieval, historical raw unavailable",
+        "validation_summary": validation_summary,
     }
-    (OUT / "cities.json").write_text(json.dumps({"meta": meta, "cities": ranked}, indent=1), encoding="utf-8")
+    payloads = {f"series/{slug}.json": json.dumps(s, separators=(",", ":"), allow_nan=False) for slug, s in series_files.items()}
+    payloads["cities.json"] = json.dumps({"meta": meta, "cities": ranked}, indent=1, allow_nan=False)
+    payloads["validation.json"] = json.dumps(validation, indent=1, allow_nan=False)
+    payloads["provenance.json"] = json.dumps({"snapshot_kind": meta["snapshot_kind"], "cities": provenance}, indent=1, allow_nan=False)
+    manifest = {
+        "files": {name: hashlib.sha256(content.encode()).hexdigest() for name, content in sorted(payloads.items())},
+        "raw_files": {p["slug"]: p["sha256"] for p in provenance},
+        "code": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(HERE.glob("*.py"))},
+        "cities_csv_sha256": hashlib.sha256((HERE / "cities.csv").read_bytes()).hexdigest(),
+        "requirements_lock_sha256": hashlib.sha256((HERE / "requirements.lock.txt").read_bytes()).hexdigest(),
+        "analysis_plan_sha256": hashlib.sha256((DOCS / "STATISTICAL-PLAN.md").read_bytes()).hexdigest(),
+        "python_version": platform.python_version(),
+        "dependencies": {name: importlib.metadata.version(name) for name in ["numpy", "pandas", "scipy", "pymannkendall"]},
+    }
+    payloads["build-manifest.json"] = json.dumps(manifest, indent=1)
+    # Compute and validate every city before replacing any published file.
+    # Each file replacement is atomic; consumers should verify the manifest.
+    with tempfile.TemporaryDirectory(dir=OUT.parent) as tmp:
+        stage = Path(tmp)
+        for name, content in payloads.items():
+            path = stage / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+        for name in payloads:  # manifest deliberately promoted last
+            (stage / name).replace(OUT / name)
     write_summary(meta, ranked, checks)
     print(f"\nwrote {len(ranked)} cities, stripes limit +-{lock} C, significant {meta['n_significant_tmax']}/38, shared cells {shared_groups}")
 
@@ -189,9 +223,9 @@ def write_summary(meta: dict, ranked: list[dict], checks: list[dict]) -> None:
         f"Days per city: {checks[0]['days']}. Missing values after replacing the -999 fill value: "
         f"{sum(c['nan_after_clean'] for c in checks)} across all cities. Worst year: {max(c['worst_missing_year'] for c in checks)} missing days.",
         f"Cities with a significant Tmax trend (Mann-Kendall, p < 0.05): {meta['n_significant_tmax']} of {meta['n_cities']}.",
-        f"Of those, warming: {meta['n_significant_warming']}. Flagged as a likely data step (significant cooling plus a Pettitt break): "
+        f"Of those, warming: {meta['n_significant_warming']}. Exploratory Pettitt flags (both directions; not proof of a data error): "
         f"{', '.join(meta['suspicious_step']) or 'none'}.",
-        f"Cities that landed in the same grid cell (identical series): {meta['shared_grid_cells'] or 'none'}.",
+        f"Identical Tmax arrays by SHA-256 (not grid-cell identification): {meta['shared_grid_cells'] or 'none'}.",
         f"Stripes colour scale locked at +-{meta['stripes_limit']} C for every city.",
         "",
         "| Rank | City | Province | Tmax trend (C/decade) | 95% CI | p | Tmean trend | Hot days 1981-1990 | Hot days 2016-2025 |",
@@ -203,7 +237,7 @@ def write_summary(meta: dict, ranked: list[dict], checks: list[dict]) -> None:
             f"| {s['rank']} | {s['capital']} | {s['province']} | {t['per_decade']:+.3f} | {t['ci_low']:+.3f} to {t['ci_high']:+.3f} | "
             f"{t['p']} | {s['trend_tmean']['per_decade']:+.3f} | {s['hot_days_early']} | {s['hot_days_recent']} |"
         )
-    (DOCS / "data-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (DOCS / "data-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

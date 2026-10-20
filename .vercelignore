@@ -1,0 +1,13 @@
+.git
+node_modules
+.analysis-python
+.pipeline-python
+.pytest_cache
+pipeline
+docs
+e2e
+test-results
+playwright-report
+dist
+scripts
+*.tsbuildinfo

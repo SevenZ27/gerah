@@ -76,8 +76,8 @@ export function SequenceCanvas({ manifest, ref, className }: Props) {
     let cancelled = false
     const set = window.matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop'
     const n = manifest.frames
-    images.current = new Array(n)
-    loaded.current = new Array(n).fill(false)
+    images.current = Array.from<HTMLImageElement>({ length: n })
+    loaded.current = Array.from({ length: n }, () => false)
     const queue = preloadOrder(n)
     const worker = async () => {
       while (queue.length && !cancelled) {

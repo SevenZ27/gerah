@@ -1,0 +1,7 @@
+{
+  "successful_builds_compared": 3,
+  "identical_export_files": 41,
+  "all_raw_inputs_unchanged": true,
+  "final_code_hashes_verified": 11,
+  "note": "The code manifest changed for runtime metadata and LF summary output; all 41 numerical/provenance exports remained byte-identical."
+}

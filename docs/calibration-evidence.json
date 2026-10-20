@@ -1,0 +1,23 @@
+{
+  "seed": 20261020,
+  "null": "stationary Gaussian AR(1), no trend; 200-point burn-in",
+  "caution": "Finite-sample stress test only. HR correction does not guarantee calibrated p-values for all processes.",
+  "results": [
+    {
+      "rho": 0.0,
+      "n_years": 45,
+      "replicates": 400,
+      "raw": 25,
+      "hr3": 27,
+      "hr3_unavailable": 0
+    },
+    {
+      "rho": 0.7,
+      "n_years": 45,
+      "replicates": 400,
+      "raw": 152,
+      "hr3": 75,
+      "hr3_unavailable": 0
+    }
+  ]
+}

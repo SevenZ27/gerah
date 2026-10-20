@@ -20,6 +20,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] { scroll-margin-top: 64px; }
+::selection { background: #f5c16c; color: #1d1d1f; }
+input[type='range'] { min-height: 44px; cursor: pointer; }
+.on-dark input[type='range'] { accent-color: #f5a47f; }
+button:not(:disabled), summary { cursor: pointer; }
+
 body {
   margin: 0;
   font-family: var(--font-sans);

@@ -42,6 +42,16 @@ export function Years({ series, city, meta, selectedYear, onYear }: Props) {
           </p>
           <StripesChart series={series} meta={meta} selectedYear={selectedYear} onYear={onYear} valueText={valueText} />
           <Readout series={series} k={i} base={`${b0}-${b1}`} />
+          <label className="mt-5 block max-w-xl text-[14px] font-medium">
+            Pilih tahun: <span className="tnum">{selectedYear}</span>
+            <input aria-label="Tahun grafik" type="range" min={series.years[0]} max={series.years[series.years.length - 1]}
+              value={selectedYear} onChange={(e) => onYear(Number(e.target.value))} className="mt-1 block w-full" />
+          </label>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="min-h-11 rounded-full border border-line px-4 text-[14px]" onClick={() => onYear(coolest)}>Teradem · {coolest}</button>
+            <button className="min-h-11 rounded-full border border-line px-4 text-[14px]" onClick={() => onYear(warmest)}>Terpanas · {warmest}</button>
+            <a href="#dengar" className="inline-flex min-h-11 items-center px-4 text-[14px] underline underline-offset-4">Dengar pola kota ini</a>
+          </div>
         </div>
       </section>
 
@@ -61,7 +71,7 @@ export function Years({ series, city, meta, selectedYear, onYear }: Props) {
           <Readout series={series} k={i} base={`${b0}-${b1}`} />
           <details className="mt-8 rounded-2xl bg-white/70 ring-1 ring-line">
             <summary className="cursor-pointer px-5 py-4 text-[15px] font-medium">Lihat semua angka per tahun (tabel)</summary>
-            <div className="max-h-[420px] overflow-auto px-5 pb-5">
+            <div className="max-h-[420px] overflow-auto px-5 pb-5" tabIndex={0} role="region" aria-label={`Tabel tahunan ${series.capital}`}>
               <table className="tnum w-full text-left text-[14px]" data-testid="year-table">
                 <caption className="sr-only">
                   Angka tahunan {series.capital}, {series.years[0]}-{series.years[series.years.length - 1]}
@@ -94,6 +104,7 @@ export function Years({ series, city, meta, selectedYear, onYear }: Props) {
     </>
   )
 }
+
 
 function Readout({ series, k, base }: { series: Series; k: number; base: string }) {
   return (
@@ -209,7 +220,7 @@ function HotDaysChart({ series, selectedYear, onYear, valueText }: ChartProps) {
         className="rounded-md"
         data-testid="hotdays"
       >
-        <svg width={width} height={height} className="block touch-pan-y" aria-hidden="true">
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block max-w-full touch-pan-y" aria-hidden="true">
           {ticks.map((t) => (
             <g key={t}>
               <line x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} stroke="#d9d3c9" strokeWidth={1} />
