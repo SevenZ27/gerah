@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 
-const origin = 'https://feeding-avxo.vercel.app'
+const origin = 'https://gerah-id.vercel.app'
 const out = new URL('../docs/release/', import.meta.url)
 await mkdir(out, { recursive: true })
 const expected = JSON.parse(await readFile(new URL('../public/data/build-manifest.json', import.meta.url), 'utf8'))

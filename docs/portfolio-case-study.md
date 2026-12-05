@@ -2,7 +2,7 @@
 
 Gerah is a React and TypeScript application for exploring daily-temperature summaries at 38 Indonesian provincial-capital coordinates from 1981 to 2025. A Python pipeline turns NASA POWER reanalysis into annual charts, warming stripes, baseline-relative hot-day counts, and audio. Users can choose a location, compare periods, inspect individual years, and hear temperature anomalies mapped to pitch.
 
-Live app: [Gerah](https://feeding-avxo.vercel.app/). Source and supporting evidence: [SevenZ27/gerah](https://github.com/SevenZ27/gerah). This case study describes the October 2026 production release. See the [release record](RELEASE-2026-10-21.md) for verification.
+Live app: [Gerah](https://gerah-id.vercel.app/). Source and supporting evidence: [SevenZ27/gerah](https://github.com/SevenZ27/gerah). This case study describes the October 2026 production release. See the [release record](RELEASE-2026-10-21.md) for verification.
 
 ## Problem and approach
 

@@ -4,7 +4,7 @@ Historical temperature exploration for 38 Indonesian provincial-capital location
 
 ![Gerah desktop](docs/screenshots/desktop-intro-0.png)
 
-Live deployment: https://feeding-avxo.vercel.app/ — updated and verified on 21 October 2026 (Asia/Jakarta). See the [portfolio case study](docs/portfolio-case-study.md) and [release record](docs/RELEASE-2026-10-21.md).
+Live app: https://gerah-id.vercel.app/ (first released and verified on 21 October 2026, Asia/Jakarta; the earlier feeding-avxo.vercel.app address redirects here). See the [portfolio case study](docs/portfolio-case-study.md) and [release record](docs/RELEASE-2026-10-21.md).
 
 ## Reproduce the analysis
 
